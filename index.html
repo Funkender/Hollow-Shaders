@@ -94,7 +94,7 @@
             </a>
 
             <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-neutral-400 overflow-x-auto">
-                <a href="#screenshots" class="hover:text-white transition whitespace-nowrap">Screenshots</a>
+                <a href="#screenshots" class="hover:text-white transition whitespace-nowrap">Gallery</a>
                 <a href="#downloads" class="hover:text-white transition whitespace-nowrap">Downloads</a>
                 <a href="#presets" class="hover:text-white transition whitespace-nowrap">Presets</a>
                 <a href="#changelog" class="hover:text-white transition whitespace-nowrap">Changelog</a>
@@ -229,12 +229,12 @@
                         <span class="text-white font-semibold text-base">Hollow Shaders v1.1</span>
                         <span class="text-[11px] font-medium text-accent border border-blue-400/30 bg-blue-400/10 px-2 py-0.5 rounded">Latest</span>
                     </div>
-                    <p class="text-sm text-neutral-400">Minecraft 1.20+ &middot; Iris Shaders &amp; OptiFine</p>
+                    <p class="text-sm text-neutral-400">Recommended release &middot; Fixes wet surface reflections, water waves, night clouds &amp; held items &middot; Minecraft 1.20+</p>
                 </div>
                 <a
                     href="download/HollowShaders-v1.1.zip"
                     download
-                    class="inline-flex items-center justify-center gap-2 bg-white text-neutral-950 hover:bg-neutral-200 font-medium text-sm px-5 py-2.5 rounded-md transition flex-shrink-0"
+                    class="inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-neutral-950 font-medium text-sm px-5 py-2.5 rounded-md transition flex-shrink-0"
                 >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
@@ -243,12 +243,12 @@
                 </a>
             </div>
 
-            <!-- v1.0 (Previous) -->
+            <!-- v1.0 (Legacy) -->
             <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
                 <div>
                     <div class="flex items-center gap-2.5 mb-1">
                         <span class="text-neutral-200 font-medium text-base">Hollow Shaders v1.0</span>
-                        <span class="text-[11px] font-medium text-neutral-400 border border-border bg-base px-2 py-0.5 rounded">Previous</span>
+                        <span class="text-[11px] font-medium text-neutral-400 border border-border bg-base px-2 py-0.5 rounded">Legacy</span>
                     </div>
                     <p class="text-sm text-neutral-500">Initial release &middot; Minecraft 1.20+</p>
                 </div>
@@ -267,76 +267,58 @@
     </section>
 
     <!-- =========================================================
-         5. PRESETS SECTION (Only compatible with v1.1)
+         5. PRESETS SECTION (v1.1 & v1.0 Recommended Presets)
          ========================================================= -->
     <section id="presets" class="max-w-5xl mx-auto px-5 py-16 sm:py-20 border-b border-border">
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="mb-6">
             <h2 class="text-2xl font-semibold text-white tracking-tight">Presets</h2>
-            <span class="inline-flex w-fit items-center text-xs font-medium text-accent border border-blue-400/30 bg-blue-400/10 px-2.5 py-1 rounded">
-                Only compatible with Hollow Shaders v1.1
-            </span>
         </div>
 
         <!-- Concise installation instruction -->
         <p class="text-sm text-neutral-400 mb-6 leading-relaxed">
-            Place the <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.txt</code> file directly into your <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.minecraft/shaderpacks/</code> folder (next to the shader zip) and select it in-game via Shader Options.
+            Place the <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.zip.txt</code> file directly into your <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.minecraft/shaderpacks/</code> folder right next to the shader <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.zip</code> file. Make sure the <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.zip.txt</code> filename exactly matches your shader <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.zip</code> filename.
         </p>
 
         <div class="border border-border rounded-lg overflow-hidden bg-surface divide-y divide-border">
-            <!-- Performance -->
-            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
+            <!-- v1.1 Recommended Preset -->
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
                 <div>
-                    <h3 class="text-white font-medium text-base mb-0.5">Performance</h3>
-                    <p class="text-sm text-neutral-400">Lower shadow and effect cost for higher FPS while keeping distant terrain haze.</p>
-                </div>
-                <a
-                    href="presets/Hollow_Performance.txt"
-                    download
-                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-4 py-2 rounded-md transition flex-shrink-0"
-                >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
-                    </svg>
-                    Hollow_Performance.txt
-                </a>
-            </div>
-
-            <!-- Balanced -->
-            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
-                <div>
-                    <div class="flex items-center gap-2 mb-0.5">
-                        <h3 class="text-white font-medium text-base">Balanced</h3>
-                        <span class="text-[11px] text-neutral-400 border border-border bg-base px-1.5 py-0.5 rounded">Default</span>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <h3 class="text-white font-semibold text-base">Recommended Preset (v1.1)</h3>
+                        <span class="text-[11px] font-medium text-accent border border-blue-400/30 bg-blue-400/10 px-2 py-0.5 rounded">Latest</span>
                     </div>
-                    <p class="text-sm text-neutral-400">Balanced visuals and performance for everyday gameplay.</p>
+                    <p class="text-sm text-neutral-400">Optimal settings for distant terrain haze, atmospheric lighting, and water visuals on v1.1.</p>
                 </div>
                 <a
-                    href="presets/Hollow_Balanced.txt"
+                    href="presets/HollowShaders-v1.1.zip.txt"
                     download
-                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-4 py-2 rounded-md transition flex-shrink-0"
+                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-5 py-2.5 rounded-md transition flex-shrink-0"
                 >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
                     </svg>
-                    Hollow_Balanced.txt
+                    HollowShaders-v1.1.zip.txt
                 </a>
             </div>
 
-            <!-- Cinematic -->
-            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
+            <!-- v1.0 Recommended Preset -->
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
                 <div>
-                    <h3 class="text-white font-medium text-base mb-0.5">Cinematic</h3>
-                    <p class="text-sm text-neutral-400">Higher shadow resolution and richer atmospheric contrast for screenshots.</p>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <h3 class="text-neutral-200 font-medium text-base">Recommended Preset (v1.0)</h3>
+                        <span class="text-[11px] font-medium text-neutral-400 border border-border bg-base px-2 py-0.5 rounded">Legacy</span>
+                    </div>
+                    <p class="text-sm text-neutral-500">Recommended configuration tailored for the initial v1.0 release.</p>
                 </div>
                 <a
-                    href="presets/Hollow_Cinematic.txt"
+                    href="presets/HollowShaders-v1.0.zip.txt"
                     download
-                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-4 py-2 rounded-md transition flex-shrink-0"
+                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-5 py-2.5 rounded-md transition flex-shrink-0"
                 >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
                     </svg>
-                    Hollow_Cinematic.txt
+                    HollowShaders-v1.0.zip.txt
                 </a>
             </div>
         </div>
@@ -352,15 +334,16 @@
             <div class="flex items-center gap-2.5 mb-4">
                 <h3 class="text-white font-semibold text-base">v1.1</h3>
                 <span class="text-[11px] font-medium text-accent border border-blue-400/30 bg-blue-400/10 px-2 py-0.5 rounded">Current</span>
+                <span class="text-xs text-neutral-500">(after initial in-game screenshots)</span>
             </div>
 
             <ul class="text-sm text-neutral-300 space-y-2 list-disc list-inside leading-relaxed">
-                <li>Puddles / wet surfaces fixed (no longer black, reflect like water)</li>
-                <li>Calmer water waves, weaker depth-dependent refraction with edge testing, dark blue night water</li>
-                <li>Darker nights; fixed glowing clouds at night</li>
-                <li>Cirrus clouds improved (domain warping, softer sun glare)</li>
-                <li>Held items fixed (use lighting at player position)</li>
-                <li>Visuals: S-curve, cooler shadows, sun-tinted highlights, warmer haze toward the sun</li>
+                <li><strong class="text-white font-medium">Puddles / wet surfaces were black:</strong> fixed metallic heuristic so wet surfaces reflect like water.</li>
+                <li><strong class="text-white font-medium">Water:</strong> calmer waves, weaker depth-dependent refraction with edge testing, recognizable shallow water, dark blue night water.</li>
+                <li><strong class="text-white font-medium">Night:</strong> darker overall (moon, ambient, exposure limit); fixed clouds glowing at 14&times; moon strength.</li>
+                <li><strong class="text-white font-medium">Cirrus clouds:</strong> removed radial streaks (domain warping, less stretching); softened sun glare.</li>
+                <li><strong class="text-white font-medium">Held items were black:</strong> now uses lighting at the player&rsquo;s position.</li>
+                <li><strong class="text-white font-medium">Visuals:</strong> S-curve, cooler shadows, sun-tinted highlights, warmer haze toward sun, slightly more saturation/contrast.</li>
             </ul>
         </div>
     </section>
