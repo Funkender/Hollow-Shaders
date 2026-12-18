@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hollow Shaders</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        base: '#0d0e12',
+                        surface: '#13151a',
+                        surfaceHover: '#181b22',
+                        border: '#23262e',
+                        borderLight: '#313540',
+                        accent: '#7dd3fc',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0d0e12;
+            color: #e4e6eb;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dezenter Ken-Burns-Zoom für den aktiven Screenshot */
+        @keyframes subtleZoom {
+            from {
+                transform: scale(1.0);
+            }
+            to {
+                transform: scale(1.045);
+            }
+        }
+
+        .slide-item {
+            opacity: 0;
+            transition: opacity 0.9s ease-in-out;
+            pointer-events: none;
+        }
+
+        .slide-item.active {
+            opacity: 1;
+            pointer-events: auto;
+            animation: subtleZoom 7.5s ease-out forwards;
+        }
+
+        /* Dezente Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0e12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23262e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b404c;
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-sky-500/20 selection:text-sky-200">
+
+    <!-- =========================================================
+         1. SCHMALE, CLEANER NAVBAR
+         ========================================================= -->
+    <header class="sticky top-0 z-50 bg-base/90 backdrop-blur-md border-b border-border">
+        <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
+            <a href="#top" class="text-white font-semibold tracking-tight text-base hover:text-slate-200 transition">
+                Hollow Shaders
+            </a>
+
+            <nav class="flex items-center gap-6 text-sm text-neutral-400">
+                <a href="#screenshots" class="hover:text-white transition">Screenshots</a>
+                <a href="#downloads" class="hover:text-white transition">Downloads</a>
+                <a href="#presets" class="hover:text-white transition">Presets</a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. FULL-WIDTH HERO (images/banner.png)
+         ========================================================= -->
+    <section id="top" class="relative w-full min-h-[72vh] flex items-center justify-center overflow-hidden border-b border-border bg-[#0a0b0e]">
+        <!-- Banner-Bild aus dem images/-Ordner -->
+        <img
+            src="images/banner.png"
+            alt="Hollow Shaders Banner"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+            onerror="this.style.display='none'; document.getElementById('banner-fallback').style.display='block';"
+        >
+        <!-- Dezenter Fallback, falls images/banner.png noch fehlt -->
+        <div
+            id="banner-fallback"
+            style="display:none;"
+            class="absolute inset-0 w-full h-full bg-gradient-to-b from-[#161a24] via-[#101218] to-[#0d0e12]"
+        ></div>
+
+        <!-- Abdunkelung für optimale Lesbarkeit -->
+        <div class="absolute inset-0 bg-black/55"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-base via-transparent to-black/30"></div>
+
+        <!-- Hero-Inhalt -->
+        <div class="relative z-10 max-w-3xl mx-auto px-5 py-24 text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-4">
+                Hollow Shaders
+            </h1>
+            <p class="text-base sm:text-lg text-neutral-300 max-w-xl mx-auto leading-relaxed mb-8">
+                Enhanced distant terrain and atmospheric lighting for Minecraft.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a
+                    href="download/HollowShaders-v1.1.zip"
+                    download
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-neutral-950 hover:bg-neutral-200 font-medium text-sm px-6 py-3 rounded-lg transition"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Download v1.1
+                </a>
+                <a
+                    href="#presets"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface hover:bg-surfaceHover text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-6 py-3 rounded-lg transition"
+                >
+                    View Presets
+                </a>
+            </div>
+            <p class="mt-4 text-xs text-neutral-400">
+                Requires Iris Shaders or OptiFine &middot; Minecraft Java Edition
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. CINEMATISCHER SCREENSHOT-SLIDER (images/image1.png ...)
+         ========================================================= -->
+    <section id="screenshots" class="w-full border-b border-border bg-base py-16 sm:py-20">
+        <div class="max-w-5xl mx-auto px-5 mb-6 flex items-baseline justify-between gap-4">
+            <h2 class="text-2xl font-semibold text-white tracking-tight">Screenshots</h2>
+            <span id="slide-counter" class="text-xs font-mono text-neutral-500">01 / 03</span>
+        </div>
+
+        <!-- Full-Width Slider Bühne -->
+        <div class="relative w-full max-w-6xl mx-auto px-0 sm:px-5">
+            <div class="relative w-full aspect-[16/9] bg-surface sm:rounded-lg overflow-hidden border-y sm:border border-border group">
+                <!-- Slides werden per JS eingefügt -->
+                <div id="slider-stage" class="relative w-full h-full"></div>
+
+                <!-- Pfeil Links -->
+                <button
+                    id="btn-prev"
+                    aria-label="Previous screenshot"
+                    class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-md bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center transition opacity-80 sm:opacity-0 sm:group-hover:opacity-100"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+
+                <!-- Pfeil Rechts -->
+                <button
+                    id="btn-next"
+                    aria-label="Next screenshot"
+                    class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-md bg-black/50 hover:bg-black/75 border border-white/15 text-white flex items-center justify-center transition opacity-80 sm:opacity-0 sm:group-hover:opacity-100"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+                <!-- Dezenter Verlauf unten für Bildunterschrift -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+
+                <!-- Bildunterschrift & Indikator-Punkte -->
+                <div class="absolute bottom-4 inset-x-5 z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <p id="slide-caption" class="text-sm text-neutral-200 font-medium">Distant terrain haze and atmospheric lighting</p>
+                    <div id="slide-dots" class="flex items-center gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. DOWNLOADS (download/*.zip)
+         ========================================================= -->
+    <section id="downloads" class="max-w-5xl mx-auto px-5 py-16 sm:py-20 border-b border-border">
+        <div class="mb-8">
+            <h2 class="text-2xl font-semibold text-white tracking-tight mb-2">Downloads</h2>
+            <p class="text-sm text-neutral-400">
+                Place the downloaded <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.zip</code> file directly into your <code class="text-neutral-200 bg-surface px-1.5 py-0.5 rounded border border-border text-xs">.minecraft/shaderpacks/</code> folder.
+            </p>
+        </div>
+
+        <div class="border border-border rounded-lg overflow-hidden bg-surface divide-y divide-border">
+            <!-- v1.1 (Latest) -->
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="text-white font-semibold text-base">Hollow Shaders v1.1</span>
+                        <span class="text-[11px] font-medium text-accent border border-sky-400/30 bg-sky-400/10 px-2 py-0.5 rounded">Latest</span>
+                    </div>
+                    <p class="text-sm text-neutral-400">Minecraft 1.20+ &middot; Iris &amp; OptiFine</p>
+                </div>
+                <a
+                    href="download/HollowShaders-v1.1.zip"
+                    download
+                    class="inline-flex items-center justify-center gap-2 bg-white text-neutral-950 hover:bg-neutral-200 font-medium text-sm px-5 py-2.5 rounded-md transition flex-shrink-0"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    HollowShaders-v1.1.zip
+                </a>
+            </div>
+
+            <!-- Kurzer Changelog zu v1.1 -->
+            <div class="px-5 sm:px-6 py-4 bg-base/50">
+                <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 mb-2">Changelog &mdash; v1.1</p>
+                <ul class="text-sm text-neutral-400 space-y-1 list-disc list-inside">
+                    <li>Fixed black puddles and wet surfaces during rain (now reflect properly like water).</li>
+                    <li>Calmer distance-faded waves, depth-dependent refraction with edge testing, and dark blue night water.</li>
+                    <li>Darker nights and fixed over-lit glowing moonlit clouds.</li>
+                    <li>Refined cirrus clouds (domain warping, less radial stretching) and softened sun glare.</li>
+                    <li>Fixed black held items by using lighting at the player's position.</li>
+                    <li>Updated look with an S-curve, cooler shadows, sun-tinted highlights, and warmer haze toward the sun.</li>
+                </ul>
+            </div>
+
+            <!-- v1.0 (Older) -->
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="text-neutral-200 font-medium text-base">Hollow Shaders v1.0</span>
+                        <span class="text-[11px] font-medium text-neutral-400 border border-border bg-base px-2 py-0.5 rounded">Previous</span>
+                    </div>
+                    <p class="text-sm text-neutral-500">Initial public release &middot; Minecraft 1.20+</p>
+                </div>
+                <a
+                    href="download/HollowShaders-v1.0.zip"
+                    download
+                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-5 py-2.5 rounded-md transition flex-shrink-0"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    HollowShaders-v1.0.zip
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. PRESETS (nur für v1.1, direkt in .minecraft/shaderpacks/)
+         ========================================================= -->
+    <section id="presets" class="max-w-5xl mx-auto px-5 py-16 sm:py-20">
+        <div class="mb-6">
+            <h2 class="text-2xl font-semibold text-white tracking-tight mb-2">Presets</h2>
+            <p class="text-sm text-neutral-400">
+                Pre-configured settings files for Hollow Shaders.
+            </p>
+        </div>
+
+        <!-- Deutlicher Kompatibilitäts- & Installationshinweis -->
+        <div class="mb-6 p-4 rounded-lg bg-surface border border-sky-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p class="text-sm text-neutral-200">
+                <strong class="text-accent font-medium">Only compatible with Hollow Shaders v1.1.</strong>
+                Place the downloaded <code class="text-white bg-base px-1.5 py-0.5 rounded border border-border text-xs">.txt</code> file directly into <code class="text-white bg-base px-1.5 py-0.5 rounded border border-border text-xs">.minecraft/shaderpacks/</code> next to the shader ZIP.
+            </p>
+        </div>
+
+        <!-- Presets Liste -->
+        <div class="border border-border rounded-lg overflow-hidden bg-surface divide-y divide-border">
+            <!-- Hollow Performance -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
+                <div>
+                    <h3 class="text-white font-medium text-base mb-0.5">Hollow Performance</h3>
+                    <p class="text-sm text-neutral-400">Optimized for higher FPS while retaining distant terrain haze.</p>
+                </div>
+                <a
+                    href="presets/Hollow_Performance.txt"
+                    download
+                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-4 py-2 rounded-md transition flex-shrink-0"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Hollow_Performance.txt
+                </a>
+            </div>
+
+            <!-- Hollow Balanced -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
+                <div>
+                    <div class="flex items-center gap-2 mb-0.5">
+                        <h3 class="text-white font-medium text-base">Hollow Balanced</h3>
+                        <span class="text-[11px] text-neutral-400 border border-border bg-base px-1.5 py-0.5 rounded">Default</span>
+                    </div>
+                    <p class="text-sm text-neutral-400">Balanced visuals and performance for everyday gameplay.</p>
+                </div>
+                <a
+                    href="presets/Hollow_Balanced.txt"
+                    download
+                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-4 py-2 rounded-md transition flex-shrink-0"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Hollow_Balanced.txt
+                </a>
+            </div>
+
+            <!-- Hollow Cinematic -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover transition">
+                <div>
+                    <h3 class="text-white font-medium text-base mb-0.5">Hollow Cinematic</h3>
+                    <p class="text-sm text-neutral-400">Higher shadow detail and stronger atmospheric contrast for screenshots.</p>
+                </div>
+                <a
+                    href="presets/Hollow_Cinematic.txt"
+                    download
+                    class="inline-flex items-center justify-center gap-2 bg-base hover:bg-neutral-800 text-neutral-200 border border-border hover:border-borderLight font-medium text-sm px-4 py-2 rounded-md transition flex-shrink-0"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Hollow_Cinematic.txt
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. DEZENTER FOOTER (Complementary License Agreement 1.8)
+         ========================================================= -->
+    <footer class="border-t border-border bg-base">
+        <div class="max-w-5xl mx-auto px-5 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-500">
+            <p class="leading-relaxed max-w-xl">
+                Hollow Shaders is licensed under the <span class="text-neutral-300">Complementary License Agreement 1.8</span>.
+                Based in part on Complementary Shaders by Complementary Development.
+            </p>
+            <a
+                href="https://www.complementary.dev/shaders/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent hover:underline underline-offset-4 flex-shrink-0"
+            >
+                complementary.dev/shaders
+            </a>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: ERWEITERBARER SCREENSHOT-SLIDER
+         ========================================================= -->
+    <script>
+        /**
+         * Hier kannst du beliebig viele Screenshots ergänzen.
+         * Lege die Dateien einfach in den Ordner "images/" (image1.png, image2.png, ...).
+         */
+        const screenshots = [
+            {
+                src: "images/image1.png",
+                caption: "Distant terrain haze and atmospheric lighting",
+                fallback: "https://placehold.co/1920x1080/13151a/64748b?text=images/image1.png"
+            },
+            {
+                src: "images/image2.png",
+                caption: "Calm water waves and depth-dependent refraction",
+                fallback: "https://placehold.co/1920x1080/11141c/64748b?text=images/image2.png"
+            },
+            {
+                src: "images/image3.png",
+                caption: "Darker nights and refined cirrus clouds",
+                fallback: "https://placehold.co/1920x1080/0f1218/64748b?text=images/image3.png"
+            }
+            // Weitere Bilder einfach hier anhängen:
+            // { src: "images/image4.png", caption: "Beschreibung", fallback: "https://placehold.co/1920x1080/13151a/64748b?text=images/image4.png" }
+        ];
+
+        const INTERVAL_MS = 6500;
+        let currentIndex = 0;
+        let timer = null;
+
+        const stage = document.getElementById("slider-stage");
+        const dotsContainer = document.getElementById("slide-dots");
+        const captionEl = document.getElementById("slide-caption");
+        const counterEl = document.getElementById("slide-counter");
+        const btnPrev = document.getElementById("btn-prev");
+        const btnNext = document.getElementById("btn-next");
+
+        function pad(num) {
+            return String(num).padStart(2, "0");
+        }
+
+        function initSlider() {
+            stage.innerHTML = "";
+            dotsContainer.innerHTML = "";
+
+            screenshots.forEach((shot, i) => {
+                // Bild-Element
+                const img = document.createElement("img");
+                img.src = shot.src;
+                img.alt = shot.caption;
+                img.className = "slide-item absolute inset-0 w-full h-full object-cover object-center";
+                img.onerror = () => { img.src = shot.fallback; };
+                if (i === 0) img.classList.add("active");
+                stage.appendChild(img);
+
+                // Indikator-Punkt
+                const dot = document.createElement("button");
+                dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+                dot.className = `h-1.5 rounded-full transition-all ${
+                    i === 0 ? "w-5 bg-white" : "w-1.5 bg-white/40 hover:bg-white/70"
+                }`;
+                dot.addEventListener("click", () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            });
+
+            renderSlide();
+            resetTimer();
+        }
+
+        function renderSlide() {
+            const slides = stage.querySelectorAll(".slide-item");
+            const dots = dotsContainer.querySelectorAll("button");
+
+            slides.forEach((el, i) => {
+                if (i === currentIndex) {
+                    el.classList.remove("active");
+                    void el.offsetWidth; // Zoom sauber neu starten
+                    el.classList.add("active");
+                } else {
+                    el.classList.remove("active");
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentIndex) {
+                    dot.className = "h-1.5 w-5 rounded-full bg-white transition-all";
+                } else {
+                    dot.className = "h-1.5 w-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all";
+                }
+            });
+
+            captionEl.textContent = screenshots[currentIndex].caption;
+            counterEl.textContent = `${pad(currentIndex + 1)} / ${pad(screenshots.length)}`;
+        }
+
+        function goToSlide(index) {
+            currentIndex = (index + screenshots.length) % screenshots.length;
+            renderSlide();
+            resetTimer();
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = setInterval(() => goToSlide(currentIndex + 1), INTERVAL_MS);
+        }
+
+        btnPrev.addEventListener("click", () => goToSlide(currentIndex - 1));
+        btnNext.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+        window.addEventListener("DOMContentLoaded", initSlider);
+    </script>
+</body>
+</html>
